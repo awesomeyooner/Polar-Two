@@ -1,116 +1,76 @@
 #ifndef QUADRATURE_ENCODER_HPP
 #define QUADRATURE_ENCODER_HPP
 
-#include <string>
-#include "../Constants.hpp"
-#include <esp32-hal-ledc.h>
-#include <Arduino.h>
-#include "../util/Utility.hpp"
-#include <map>
-#include "esp_timer.h"
-#include <FunctionalInterrupt.h>
-#include "base/encoder.hpp"
 
-namespace hardware_component{
+#include "EmbeddedLib/system.hpp"
 
-    class QuadratureEncoder : public Encoder{
+#include "EmbeddedLib/devices/gpio_device.hpp"
 
-        private:
-            int channelA, channelB;
-
-            Utility::TimestampedNumber previousPosition;
-            Utility::TimestampedNumber positionRaw;
-
-            Utility::TimestampedNumber position;
-            Utility::TimestampedNumber velocity;
-
-        public:
-            double countsPerRevolution = 1.0;
-            double sensorToMechanismRatio = 1.0;
-            bool inverted = false;
+#include <cmath>
 
 
-            QuadratureEncoder(int channelA, int channelB) : 
-                channelA(channelA),
-                channelB(channelB){
-    
-                    //set default values for position and velocity so that it doesn't freak out initially
-                    double time = esp_timer_get_time() / 1000000;
-                    previousPosition.timestamp = time;
-                    position.timestamp = time;
-                    velocity.timestamp = time;
-            }
+class QuadratureEncoder
+{
 
-            void initialize() override{
-                pinMode(channelA, INPUT_PULLDOWN);
-                pinMode(channelB, INPUT_PULLDOWN);
+    public:
 
-                attachInterrupt(digitalPinToInterrupt(channelA), [this](){handleA();}, CHANGE);
-                attachInterrupt(digitalPinToInterrupt(channelB), [this](){handleB();}, CHANGE);
-            }
+        QuadratureEncoder(
+            GPIO_TypeDef* gpio_family_A, uint16_t pin_A, // GPIO Channel A
+            GPIO_TypeDef* gpio_family_B, uint16_t pin_B, // GPIO Channel B 
+            int counts_per_revolution = 1, double gear_ratio = 1
+        );
 
-            double get_position() override{
-                return position.value; 
-            }
+        void on_EXTI_callback(uint16_t pin);
 
-            double get_velocity() override{
-                return velocity.value;
-            }
+        void update();
 
-            void handleA(){
-                if(digitalRead(channelA) == HIGH){
-                    if(digitalRead(channelB) == LOW)
-                        positionRaw.value += 1;
-                    else if (digitalRead(channelB) == HIGH)
-                        positionRaw.value -= 1;
-                }
+        double get_angle();
 
-                else if(digitalRead(channelA) == LOW){
-                    if(digitalRead(channelB) == HIGH)
-                        positionRaw.value += 1;
-                    else if (digitalRead(channelB) == LOW)
-                        positionRaw.value -= 1;
-                }
-            }
+        double get_velocity();
 
-            void handleB(){
-                if(digitalRead(channelB) == HIGH){
-                    if(digitalRead(channelA) == HIGH)
-                        positionRaw.value += 1;
-                    else if (digitalRead(channelA) == LOW)
-                        positionRaw.value -= 1;
-                }
+        double get_rotations();
 
-                else if(digitalRead(channelB) == LOW){
-                    if(digitalRead(channelA) == LOW)
-                        positionRaw.value += 1;
-                    else if (digitalRead(channelA) == HIGH)
-                        positionRaw.value -= 1;
-                }
-            }
+        int get_counts();
 
-            /**
-             * this NEEDS some sort of delay for it to work properly
-             */
-            void update() override{
-                double time = (double)esp_timer_get_time() / 1000000.0;
-                
-                //counts / cpr = motor rotations
-                //motor rotations * sensorToMechRatio = total
-                double invertedCoef = inverted ? -1 : 1;
+        void set_inverted(bool inverted = true);
 
-                position.value = invertedCoef * 2 * M_PI * (positionRaw.value / countsPerRevolution) / sensorToMechanismRatio;
-                position.timestamp = time;
+        bool is_inverted();
 
-                positionRaw.timestamp = time;
+        void set_gear_ratio(double gear_ratio);
 
-                velocity.value = invertedCoef * 2 * M_PI * (positionRaw.getRate(previousPosition) / countsPerRevolution) / sensorToMechanismRatio;
-                velocity.timestamp = time;
+        void set_CPR(int counts_per_revolution);
 
-                previousPosition = positionRaw;
-            }
-  
-    };
-}
 
-#endif
+    private:
+
+        // The last time `update()` was called, in seconds
+        double m_prev_timestamp = 0;
+
+        // The angle since the last time `update()` was called. Used to calculate velocity
+        double m_prev_angle = 0;
+
+        // Optional gear ratio if this encoder is attached to a gearbox
+        double m_gear_ratio = 1;
+
+        // The number of counts per mechanical revolution of the encoder wheel
+        int m_counts_per_revolution = 1;
+
+        // Set to true to negate the returned position
+        bool m_is_inverted = false;
+
+        // The number of counts this encoder is currently at
+        int m_counts = 0;
+
+        // The velocity in radians per second, with gear ratio included
+        double m_velocity = 0;
+
+        // The A Channel of the encoder
+        GPIODevice m_channelA;
+
+        // The B Channel of the encoder
+        GPIODevice m_channelB;
+
+}; // class QuadratureEncoder
+
+
+#endif // QUADRATURE_ENCODER_HPP

@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    driver:
+      i_enable_ir: false
+      i_pipeline_auto_calibration_mode: ''
+    pipeline_gen:
+      i_pipeline_type: RGBD
+    rgb:
+      i_publish_topic: true
+      i_publish_compressed: true
+      i_fps: 30.0
+      i_width: 640
+      i_height: 400
+    left:
+      i_publish_topic: true
+      i_publish_compressed: true
+      i_fps: 30.0
+      i_width: 640
+      i_height: 400
+    right:
+      i_publish_topic: true
+      i_publish_compressed: true
+      i_fps: 30.0
+      i_width: 640
+      i_height: 400

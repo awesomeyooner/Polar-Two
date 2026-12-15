@@ -28,6 +28,11 @@ target_compile_definitions(shared_library INTERFACE
 
 set(EMBEDDEDLIB_BUILD_ADC OFF CACHE BOOL "Disable ADC compiling" FORCE)
 set(EMBEDDEDLIB_BUILD_I2C OFF CACHE BOOL "Disable I2C compiling" FORCE)
+set(EMBEDDEDLIB_BUILD_SPI OFF CACHE BOOL "Disable SPI compiling" FORCE)
+set(EMBEDDEDLIB_BUILD_I2C OFF CACHE BOOL "Disable I2C compiling" FORCE)
+
+set(WIRELIB_BUILD_I2C OFF CACHE BOOL "Disable I2C compiling" FORCE)
+set(WIRELIB_BUILD_CAN OFF CACHE BOOL "Disable CAN compiling" FORCE)
 
 add_subdirectory(lib/EmbeddedLib)
 target_link_libraries(EmbeddedLib PRIVATE shared_library)

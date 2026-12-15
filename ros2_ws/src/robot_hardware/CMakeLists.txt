@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(robot_hardware LANGUAGES C CXX)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -47,7 +48,6 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
   $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/hardware/lib>
   $<INSTALL_INTERFACE:lib/${PROJECT_NAME}>
-  /opt/ros/jazzy/include
 )
 
 # Export hardware plugins
@@ -70,18 +70,6 @@ endif()
 install(
   DIRECTORY hardware/include/
   DESTINATION include/${PROJECT_NAME}
-)
-
-# Description (urdf, xml, etc)
-install(
-  DIRECTORY description/rviz description/ros2_control description/urdf
-  DESTINATION share/${PROJECT_NAME}
-)
-
-# Bringup (yaml configs, launch files)
-install(
-  DIRECTORY bringup/launch bringup/config bringup/worlds
-  DESTINATION share/${PROJECT_NAME}
 )
 
 # Whole project

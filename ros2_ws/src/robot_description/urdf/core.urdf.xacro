@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- 4 Wheel Robot with front steering and rear drive -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot_description">
+  <xacro:arg name="prefix" default="" />
+  <xacro:arg name="sim_mode" default="false"/>
+
+  <!-- Import Static Files -->
+  <xacro:include filename="$(find robot_description)/urdf/util/constants.xacro" />
+  <xacro:include filename="$(find robot_description)/urdf/util/materials.xacro" />
+
+  <!-- Import Macros -->
+  <xacro:include filename="$(find robot_description)/urdf/util/macros/wheel.xacro" />
+  <xacro:include filename="$(find robot_description)/urdf/util/macros/dead_wheel.xacro" />
+
+  <!-- Import Robot Description -->
+  <xacro:include filename="$(find robot_description)/urdf/robot.urdf.xacro" />
+
+  <!-- Import Hardware Interface -->
+  <xacro:include filename="$(find robot_description)/ros2_control/robot.ros2_control.xacro" />
+  <xacro:robot_description prefix="$(arg prefix)" />
+  <xacro:robot_description_ros2_control name="RobotSystemHardware" prefix="$(arg prefix)"/>
+
+  <!-- Import LiDAR -->
+  <!-- <xacro:include filename="$(find robot_description)/urdf/util/macros/lidar.xacro" /> -->
+  <!-- <xacro:include filename="$(find robot_description)/urdf/util/components/rplidar.xacro" /> -->
+
+</robot>

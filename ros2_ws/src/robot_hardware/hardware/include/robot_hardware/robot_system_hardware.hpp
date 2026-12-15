@@ -18,6 +18,7 @@
 #include "rclcpp_lifecycle/state.hpp"
 
 #include "robot_hardware/visibility_control.h"
+#include "robot_hardware/hardware_api.hpp"
 
 #include "CommiFaceLib/protocols/serial.hpp"
 
@@ -56,11 +57,7 @@ class RobotSystemHardware : public hardware_interface::SystemInterface
 
     private:
 
-        SerialInterface m_serial;
-
-        double m_targets[2] = {0, 0};
-        double m_positions[2] = {0, 0};
-        double m_velocities[2] = {0, 0};
+        HardwareAPI m_hardware;
 
 
 }; // class RobotSystemHardware

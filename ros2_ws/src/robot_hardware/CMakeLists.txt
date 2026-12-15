@@ -22,6 +22,11 @@ set(THIS_PACKAGE_INCLUDE_DEPENDS
   rclcpp_lifecycle
 )
 
+set(SRC_FILES
+    # hardware/src/...
+    hardware/src/hardware_api.cpp
+)
+
 # Find all dependencies
 foreach(Dependency IN ITEMS ${THIS_PACKAGE_INCLUDE_DEPENDS})
   find_package(${Dependency} REQUIRED)
@@ -29,6 +34,7 @@ endforeach()
 
 add_library( ${PROJECT_NAME} SHARED
   hardware/src/robot_system_hardware.cpp
+  ${SRC_FILES}
 )
 
 ament_target_dependencies(${PROJECT_NAME} PUBLIC

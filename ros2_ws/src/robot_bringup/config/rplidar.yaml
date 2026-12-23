@@ -1,5 +1,5 @@
 rplidar_composition:
   ros__parameters:
-    frame_id: "laser"
+    frame_id: "laser_frame"
     topic_name: "scan"
     flip_x_axis: false

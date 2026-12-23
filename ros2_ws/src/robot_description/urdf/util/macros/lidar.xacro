@@ -12,10 +12,12 @@
         <link name="${name}_frame">
             <xacro:if value="${visualize}">
                 <visual>
-                    <geometry> 
-                        <cylinder radius="0.05" length="0.04"/>
+                    <origin xyz="0 0 0" rpy="0 0 0"/>
+                    <geometry>
+                        <mesh filename="file://$(find robot_description)/urdf/assets/components/RPLiDAR-Assembly.obj"/>
+                        <!-- <cylinder radius="0.05" length="0.04"/> -->
                     </geometry>
-                    <material name="blue"/>
+                    <!-- <material name="blue"/> -->
                 </visual>
             </xacro:if>
         </link>

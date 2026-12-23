@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
-    <xacro:oakd name="oakd" namespace="oak" parent="chassis_link" 
+    <xacro:oakd name="oak" namespace="oak" parent="chassis_link" 
         x="-0.15500000" y="-0.04250000" z="0.10412315" 
         roll="0" pitch="0" yaw="${PI}"/>
     

@@ -7,9 +7,9 @@
 
         <link name="${name}">
             <visual>
-                <origin xyz="0 0 0" rpy="${PI / 2} 0 ${PI / 2}"/>
+                <origin xyz="0 0 0" rpy="0 0 ${PI / 2}"/>
                 <geometry>
-                    <mesh filename="file://$(find robot_description)/urdf/assets/components/Oak-D.stl"/>
+                    <mesh filename="file://$(find robot_description)/urdf/assets/components/Oak-D-Assembly.obj"/>
                 </geometry>
                 <!-- <material name="black"/> -->
             </visual>

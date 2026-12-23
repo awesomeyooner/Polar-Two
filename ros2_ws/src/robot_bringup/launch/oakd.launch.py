@@ -14,7 +14,8 @@ from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution, LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
-from launch_ros.actions import Node
+from launch_ros.actions import Node, ComposableNodeContainer
+from launch_ros.descriptions import ComposableNode, ParameterFile
 from launch_ros.substitutions import FindPackageShare
 
 import xacro
@@ -26,18 +27,32 @@ ARGUMENTS = [
 
 ]
 
+# Source code found here
+# https://github.com/luxonis/depthai-ros/blob/v3-jazzy/depthai_ros_driver/launch/driver.launch.py
 
 def generate_launch_description():
 
-    driver_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory("depthai_ros_driver_v3"), "launch", "driver.launch.py")),
-        launch_arguments={
-            "params_file": os.path.join(get_package_share_directory(PACKAGE),'config','oakd.yaml')
-        }.items()
-    )
+    driver_node = ComposableNodeContainer(
+            name=f"oak_container",
+            namespace="",
+            package="rclcpp_components",
+            executable="component_container",
+            composable_node_descriptions=[
+                ComposableNode(
+                    package="depthai_ros_driver_v3",
+                    plugin="depthai_ros_driver::Driver",
+                    name="oak",
+                    namespace="",
+                    parameters=[
+                        os.path.join(get_package_share_directory(PACKAGE),'config','oakd.yaml')
+                    ],
+                )
+            ],
+            output="both",
+        )
 
     nodes = [
-        driver_launch
+        driver_node
     ]
 
     return LaunchDescription(ARGUMENTS + nodes)

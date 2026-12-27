@@ -65,7 +65,7 @@ def generate_launch_description():
     # SIMULATION
     sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(PACKAGE), "launch", "sim.launch.py")),
-        condition=UnlessCondition(use_sim_time)
+        condition=IfCondition(use_sim_time)
     )
 
     # HARDWARE INDEPENDENT

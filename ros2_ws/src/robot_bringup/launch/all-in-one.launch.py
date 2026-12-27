@@ -8,7 +8,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch_ros.actions import Node
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, RegisterEventHandler
+from launch.actions import DeclareLaunchArgument, RegisterEventHandler, TimerAction
 from launch.conditions import IfCondition, UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution, LaunchConfiguration
@@ -69,11 +69,15 @@ def generate_launch_description():
     )
 
     # HARDWARE INDEPENDENT
-    slam = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(PACKAGE), "launch", "slam.launch.py")),
-        # condition=UnlessCondition(use_sim_time)
+    delay_slam = TimerAction(
+        period=5.0,
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(PACKAGE), "launch", "slam.launch.py")),
+                # condition=UnlessCondition(use_sim_time)
+            )
+        ]
     )
-
 
     nodes = [
         hardware,
@@ -82,7 +86,7 @@ def generate_launch_description():
         
         sim,
 
-        slam
+        delay_slam
     ]
 
     return LaunchDescription(ARGUMENTS + nodes)

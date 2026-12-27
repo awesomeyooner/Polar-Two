@@ -3,3 +3,4 @@ rplidar_composition:
     frame_id: "laser_frame"
     topic_name: "scan"
     flip_x_axis: false
+    angle_compensate: true

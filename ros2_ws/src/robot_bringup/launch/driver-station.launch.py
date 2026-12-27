@@ -20,7 +20,7 @@ from launch_ros.substitutions import FindPackageShare
 import xacro
 
 
-PACKAGE = "joystick_driver"
+PACKAGE = "robot_bringup"
 
 ARGUMENTS = [
     DeclareLaunchArgument(

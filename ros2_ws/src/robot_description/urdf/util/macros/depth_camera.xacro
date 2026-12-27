@@ -58,6 +58,8 @@
                         <height>720</height>
                     </image>
 
+                    <optical_frame_id>${name}_link_optical</optical_frame_id>
+
                     <clip>
                         <near>0.05</near>
                         <far>8</far>
@@ -72,13 +74,7 @@
                 </camera>
 
                 <topic>${namespace}</topic>
-                <gz_frame_id>${name}_link_optical</gz_frame_id>
-
-                <!-- <plugin filename="RosGzPointCloud" name="ros_gz_point_cloud::PointCloud">
-                    <namespace>rgbd_camera</namespace>
-                    <topic>points</topic>
-                    <frame_id>${name}_link_optical</frame_id>
-                </plugin> -->
+                <gz_frame_id>${name}_link</gz_frame_id>
 
             </sensor>
         </gazebo>

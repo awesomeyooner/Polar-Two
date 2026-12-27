@@ -61,6 +61,8 @@
                         <height>720</height>
                     </image>
 
+                    <optical_frame_id>${name}_link_optical</optical_frame_id>
+
                     <clip>
                         <near>0.05</near>
                         <far>8.0</far>
@@ -69,7 +71,7 @@
                 </camera>
 
                 <topic>${namespace}/image_raw</topic>
-                <gz_frame_id>${name}_link_optical</gz_frame_id>
+                <gz_frame_id>${name}_link</gz_frame_id>
             </sensor>
         </gazebo>
     </xacro:macro>

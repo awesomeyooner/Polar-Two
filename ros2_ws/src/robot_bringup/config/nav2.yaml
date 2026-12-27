@@ -36,7 +36,7 @@ amcl:
     z_max: 0.05
     z_rand: 0.5
     z_short: 0.05
-    scan_topic: /lidar/scan
+    scan_topic: /scan
 
 bt_navigator:
   ros__parameters:
@@ -214,7 +214,7 @@ local_costmap:
         mark_threshold: 0
         observation_sources: scan
         scan:
-          topic: /lidar/scan
+          topic: /scan
           max_obstacle_height: 2.0
           clearing: True
           marking: True
@@ -244,7 +244,7 @@ global_costmap:
         enabled: True
         observation_sources: scan
         scan:
-          topic: /lidar/scan
+          topic: /scan
           max_obstacle_height: 2.0
           clearing: True
           marking: True
@@ -405,7 +405,7 @@ collision_monitor:
     observation_sources: ["scan"]
     scan:
       type: "scan"
-      topic: "/lidar/scan"
+      topic: "/scan"
       min_height: 0.15
       max_height: 2.0
       enabled: True

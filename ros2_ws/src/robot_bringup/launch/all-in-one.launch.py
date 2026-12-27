@@ -27,16 +27,6 @@ ARGUMENTS = [
         "use_sim_time",
         default_value="false",
         description="Whether or not to use sim time. Defaults to false",
-    ),
-    DeclareLaunchArgument(
-        "My_Param",
-        default_value="Hello World",
-        description="Example of a launch params",
-    ),
-    DeclareLaunchArgument(
-        "params_file",
-        default_value=os.path.join(get_package_share_directory('joystick_driver'),'config','joystick.yaml'),
-        description="The path to the YAML config file."
     )
 ]
 
@@ -74,6 +64,9 @@ def generate_launch_description():
         actions=[
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(PACKAGE), "launch", "slam.launch.py")),
+                launch_arguments={
+                    "params_file": "slam_toolbox.yaml"
+                }.items()
                 # condition=UnlessCondition(use_sim_time)
             )
         ]

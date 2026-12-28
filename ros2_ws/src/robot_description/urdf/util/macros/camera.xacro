@@ -41,6 +41,7 @@
             <material>Gazebo/Black</material>
             
             <!-- More Info: https://sdformat.org/spec/1.12/sensor/ -->
+            <!-- https://github.com/MOGI-ROS/Week-5-6-Gazebo-sensors -->
             <sensor name="${namespace}" type="camera">
                 <!-- offset from joint -->
                 <pose> 0 0 0 0 0 0 </pose> 

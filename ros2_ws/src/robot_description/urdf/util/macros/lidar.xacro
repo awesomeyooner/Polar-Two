@@ -29,6 +29,7 @@
             <material>Gazebo/Blue</material>
     
             <!-- More Info: https://sdformat.org/spec/1.12/sensor/ -->
+            <!-- https://github.com/MOGI-ROS/Week-5-6-Gazebo-sensors -->
             <sensor name="${name}" type="gpu_lidar">
                 <pose> 0 0 0 0 0 0 </pose>
                 <visualize>true</visualize>

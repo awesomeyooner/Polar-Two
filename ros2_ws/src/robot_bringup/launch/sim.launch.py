@@ -61,6 +61,20 @@ def generate_launch_description():
         }.items()
     )
 
+    oakd_image_proc = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(package), "launch", "oakd_image_proc.launch.py")),
+        launch_arguments={
+            "use_sim_time": "true",
+        }.items()
+    )
+
+    oakd_depth_proc = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(package), "launch", "oakd_depth_proc.launch.py")),
+        launch_arguments={
+            "use_sim_time": "true",
+        }.items()
+    )
+
     rviz2 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(get_package_share_directory(package), "launch", "rviz2.launch.py")),
         launch_arguments={
@@ -75,6 +89,10 @@ def generate_launch_description():
         external_controllers,
 
         gazebo,
+
+        oakd_image_proc,
+        oakd_depth_proc,
+
         rviz2
     ]
 

@@ -67,7 +67,8 @@
   lazy: true
   direction: GZ_TO_ROS
 
-- topic_name: "/oak/rgb/camera_info"
+- ros_topic_name: "/oak/rgb/camera_info"
+  gz_topic_name: "/oak/rgb/camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
   lazy: true
@@ -81,12 +82,12 @@
   direction: GZ_TO_ROS
 
 # Point Cloud
-- ros_topic_name: "/oak/points"
-  gz_topic_name: "/oak/rgb/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
-  lazy: true
-  direction: GZ_TO_ROS
+# - ros_topic_name: "/oak/points"
+#   gz_topic_name: "/oak/rgb/points"
+#   ros_type_name: "sensor_msgs/msg/PointCloud2"
+#   gz_type_name: "gz.msgs.PointCloudPacked"
+#   lazy: true
+#   direction: GZ_TO_ROS
 
 # IMU
 - topic_name: "/oak/imu/data"

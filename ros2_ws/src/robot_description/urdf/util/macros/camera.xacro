@@ -39,7 +39,8 @@
         <!-- gazebo reference -->
         <gazebo reference="${name}_link">
             <material>Gazebo/Black</material>
-
+            
+            <!-- More Info: https://sdformat.org/spec/1.12/sensor/ -->
             <sensor name="${namespace}" type="camera">
                 <!-- offset from joint -->
                 <pose> 0 0 0 0 0 0 </pose> 

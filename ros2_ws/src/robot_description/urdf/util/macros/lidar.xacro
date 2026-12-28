@@ -28,6 +28,7 @@
         <gazebo reference="${name}_frame">
             <material>Gazebo/Blue</material>
     
+            <!-- More Info: https://sdformat.org/spec/1.12/sensor/ -->
             <sensor name="${name}" type="gpu_lidar">
                 <pose> 0 0 0 0 0 0 </pose>
                 <visualize>true</visualize>

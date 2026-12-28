@@ -43,7 +43,7 @@
                     </scan>
                     <range>
                         <min>0.3</min> 
-                        <max>20</max>
+                        <max>12.0</max>
                     </range>
                 </lidar>
 

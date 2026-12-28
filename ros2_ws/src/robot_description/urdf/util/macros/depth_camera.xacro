@@ -62,7 +62,7 @@
 
                     <clip>
                         <near>0.05</near>
-                        <far>8</far>
+                        <far>20.0</far>
                     </clip>
 
                     <noise>

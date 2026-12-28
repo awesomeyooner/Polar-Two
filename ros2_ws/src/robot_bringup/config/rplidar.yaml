@@ -1,5 +1,7 @@
-rplidar_composition:
+rplidar_node:
   ros__parameters:
     frame_id: "laser_frame"
     topic_name: "scan"
     flip_x_axis: false
+    scan_mode: "Standard"
+    angle_compensate: true

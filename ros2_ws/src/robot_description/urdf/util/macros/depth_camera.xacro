@@ -37,6 +37,8 @@
         <gazebo reference="${name}_link">
             <material>Gazebo/Black</material>
 
+            <!-- More Info https://sdformat.org/spec/1.12/sensor/ -->
+            <!-- https://github.com/MOGI-ROS/Week-5-6-Gazebo-sensors -->
             <sensor name="${namespace}" type="rgbd_camera">
                 <!-- offset from joint -->
                 <pose> 0 0 0 0 0 0 </pose>
@@ -58,9 +60,11 @@
                         <height>720</height>
                     </image>
 
+                    <optical_frame_id>${name}_link_optical</optical_frame_id>
+
                     <clip>
                         <near>0.05</near>
-                        <far>8</far>
+                        <far>20.0</far>
                     </clip>
 
                     <noise>
@@ -72,13 +76,7 @@
                 </camera>
 
                 <topic>${namespace}</topic>
-                <gz_frame_id>${name}_link_optical</gz_frame_id>
-
-                <!-- <plugin filename="RosGzPointCloud" name="ros_gz_point_cloud::PointCloud">
-                    <namespace>rgbd_camera</namespace>
-                    <topic>points</topic>
-                    <frame_id>${name}_link_optical</frame_id>
-                </plugin> -->
+                <gz_frame_id>${name}_link</gz_frame_id>
 
             </sensor>
         </gazebo>

@@ -39,7 +39,9 @@
         <!-- gazebo reference -->
         <gazebo reference="${name}_link">
             <material>Gazebo/Black</material>
-
+            
+            <!-- More Info https://sdformat.org/spec/1.12/sensor/ -->
+            <!-- https://github.com/MOGI-ROS/Week-5-6-Gazebo-sensors -->
             <sensor name="${namespace}" type="camera">
                 <!-- offset from joint -->
                 <pose> 0 0 0 0 0 0 </pose> 
@@ -61,6 +63,8 @@
                         <height>720</height>
                     </image>
 
+                    <optical_frame_id>${name}_link_optical</optical_frame_id>
+
                     <clip>
                         <near>0.05</near>
                         <far>8.0</far>
@@ -69,7 +73,7 @@
                 </camera>
 
                 <topic>${namespace}/image_raw</topic>
-                <gz_frame_id>${name}_link_optical</gz_frame_id>
+                <gz_frame_id>${name}_link</gz_frame_id>
             </sensor>
         </gazebo>
     </xacro:macro>

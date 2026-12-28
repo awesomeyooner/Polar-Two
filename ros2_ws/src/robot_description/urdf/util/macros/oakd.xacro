@@ -9,9 +9,9 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 ${PI / 2}"/>
                 <geometry>
-                    <mesh filename="file://$(find robot_description)/urdf/assets/components/Oak-D-Assembly.obj"/>
+                    <mesh filename="file://$(find robot_description)/urdf/assets/components/Oak-D-Assembly.stl"/>
                 </geometry>
-                <!-- <material name="black"/> -->
+                <material name="black"/>
             </visual>
         </link>
 

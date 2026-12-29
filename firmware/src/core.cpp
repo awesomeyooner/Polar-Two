@@ -235,6 +235,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kP = data;
+                right_pid.m_kP = data;
 
                 return StatusCode::OK;
             }
@@ -247,6 +248,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kI = data;
+                right_pid.m_kI = data;
 
                 return StatusCode::OK;
             }
@@ -259,6 +261,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kD = data;
+                right_pid.m_kD = data;
 
                 return StatusCode::OK;
             }
@@ -271,6 +274,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kF = data;
+                right_pid.m_kF = data;
 
                 return StatusCode::OK;
             }
@@ -283,6 +287,20 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kV = data;
+                right_pid.m_kV = data;
+
+                return StatusCode::OK;
+            }
+        )
+    );
+
+    RegisterManager::add_command(
+        Command<double>(
+            111,
+            [](double data) -> StatusCode
+            {
+                left_pid.m_integral_max_output = data;
+                right_pid.m_integral_max_output = data;
 
                 return StatusCode::OK;
             }

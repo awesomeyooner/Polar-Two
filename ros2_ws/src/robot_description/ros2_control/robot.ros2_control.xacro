@@ -28,6 +28,13 @@
                 <param name="MCU_field">product</param>
                 <param name="MCU_description">STM32 Virtual ComPort</param>
 
+                <param name="kP">0.06</param>
+                <param name="kI">0.6</param>
+                <param name="kD">0.0</param>
+                <param name="kV">0.0</param>
+                <param name="kF">0.0</param>
+                <param name="integral_bound">5.0</param>
+
             </hardware>
 
             <xacro:wheel name="${prefix}left"/>

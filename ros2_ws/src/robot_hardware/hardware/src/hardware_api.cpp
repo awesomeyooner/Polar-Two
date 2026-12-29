@@ -91,6 +91,47 @@ StatusCode HardwareAPI::invert_right(bool driver, bool encoder)
 } // end of "invert_left(bool, bool)"
 
 
+status_utils::StatusCode HardwareAPI::set_kP(double kP)
+{
+    return m_serial.write_data<double>(106, kP, false);
+
+} // end of "set_kP(double)"
+
+status_utils::StatusCode HardwareAPI::set_kI(double kI)
+{
+    return m_serial.write_data<double>(107, kI, false);
+
+} // end of "set_kI(double)"
+
+
+status_utils::StatusCode HardwareAPI::set_kD(double kD)
+{
+    return m_serial.write_data<double>(108, kD, false);
+
+} // end of "set_kD(double)"
+
+
+status_utils::StatusCode HardwareAPI::set_kV(double kV)
+{
+    return m_serial.write_data<double>(110, kV, false);
+
+} // end of "set_kV(double)"
+
+
+status_utils::StatusCode HardwareAPI::set_kF(double kF)
+{
+    return m_serial.write_data<double>(109, kF, false);
+
+} // end of "set_kF(double)"
+
+
+status_utils::StatusCode HardwareAPI::set_integral_bound(double bound)
+{
+    return m_serial.write_data<double>(111, bound, false);
+
+} // end of "set_integral_bound_(double)"
+
+
 StatusCode HardwareAPI::enable()
 {
     return m_serial.write_data<int>(98, 0, true);

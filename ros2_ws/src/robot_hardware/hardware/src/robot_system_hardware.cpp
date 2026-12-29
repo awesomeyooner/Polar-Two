@@ -31,6 +31,33 @@ CallbackReturn RobotSystemHardware::on_init(const HardwareComponentInterfacePara
         return CallbackReturn::FAILURE;
     }
 
+    try
+    {
+        // Try to apply PID settings
+        vector<StatusCode> statuses = {
+            m_hardware.set_kP(std::stod(info_.hardware_parameters["kP"])),
+            m_hardware.set_kI(std::stod(info_.hardware_parameters["kI"])),
+            m_hardware.set_kD(std::stod(info_.hardware_parameters["kD"])),
+            m_hardware.set_kV(std::stod(info_.hardware_parameters["kV"])),
+            m_hardware.set_kF(std::stod(info_.hardware_parameters["kF"])),
+            m_hardware.set_integral_bound(std::stod(info_.hardware_parameters["integral_bound"]))
+        };
+
+        // If any are not OK, then return failure
+        if(!statuses_OK(statuses))
+        {
+            RCLCPP_ERROR(rclcpp::get_logger("RobotSystemHardware"), "Failed to configure PID!");
+
+            return CallbackReturn::FAILURE;
+        }
+    }
+    // Catch exceptions
+    catch(const exception& e)
+    {
+        RCLCPP_ERROR(rclcpp::get_logger("RobotSystemHardware"), e.what());
+        return CallbackReturn::FAILURE;
+    }
+    
     return CallbackReturn::SUCCESS;
 
 } // end of "on_init(const HardwareComponentInterfaceParams&)"

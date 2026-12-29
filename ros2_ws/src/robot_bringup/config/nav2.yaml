@@ -96,7 +96,13 @@ controller_server:
       xy_goal_tolerance: 0.25
       yaw_goal_tolerance: 0.25
     FollowPath:
-      plugin: "nav2_mppi_controller::MPPIController"
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_mppi_controller::MPPIController"
+      angular_dist_threshold: 0.5 # Rotate in place if the angle exceeds ~30 degrees
+      forward_sampling_distance: 0.5    # Lookahead distance (m) on path to measure heading
+      rotate_to_heading_angular_vel: 3.14
+      max_angular_accel: 6.28
+      simulate_ahead_time: 1.0
       time_steps: 56
       model_dt: 0.05
       batch_size: 2000
@@ -104,10 +110,10 @@ controller_server:
       ax_min: -3.0
       ay_max: 3.0
       ay_min: -3.0
-      az_max: 3.5
+      az_max: 6.28
       vx_std: 0.2
       vy_std: 0.2
-      wz_std: 0.4
+      wz_std: 1.57
       vx_max: 2.0
       vx_min: -0.35
       vy_max: 0.5

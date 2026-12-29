@@ -35,6 +35,13 @@ class HardwareAPI
         status_utils::StatusCode invert_left(bool driver, bool encoder);
         status_utils::StatusCode invert_right(bool driver, bool encoder);
 
+        status_utils::StatusCode set_kP(double kP);
+        status_utils::StatusCode set_kI(double kI);
+        status_utils::StatusCode set_kD(double kP);
+        status_utils::StatusCode set_kV(double kI);
+        status_utils::StatusCode set_kF(double kP);
+        status_utils::StatusCode set_integral_bound(double bound);
+
         status_utils::StatusCode enable();
         status_utils::StatusCode disable();
 

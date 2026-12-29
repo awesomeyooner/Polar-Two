@@ -49,17 +49,21 @@ DualPWMDriver right_driver = DualPWMDriver(
 );
 
 PIDController left_pid = PIDController(
-    0.1,    // kP
-    0,      // kI
+    0.06,   // kP
+    0.6,    // kI
     0,      // kD
-    0.03    // kV
+    0,      // kV
+    0,      // kF
+    FeedForwardType::STATIC_SIGNED // FF Type
 );
 
 PIDController right_pid = PIDController(
-    0.1,    // kP
-    0,      // kI
+    0.06,   // kP
+    0.6,    // kI
     0,      // kD
-    0.03    // kV
+    0,      // kV
+    0,      // kF
+    FeedForwardType::STATIC_SIGNED // FF Type
 );
 
 
@@ -73,6 +77,9 @@ void init()
 
     left_driver.init();
     right_driver.init();
+
+    left_pid.m_integral_max_output = 5.0; // V
+    right_pid.m_integral_max_output = 5.0; // V
 
     // Enable and Disable
     RegisterManager::add_command(
@@ -235,6 +242,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kP = data;
+                right_pid.m_kP = data;
 
                 return StatusCode::OK;
             }
@@ -247,6 +255,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kI = data;
+                right_pid.m_kI = data;
 
                 return StatusCode::OK;
             }
@@ -259,6 +268,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kD = data;
+                right_pid.m_kD = data;
 
                 return StatusCode::OK;
             }
@@ -271,6 +281,7 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kF = data;
+                right_pid.m_kF = data;
 
                 return StatusCode::OK;
             }
@@ -283,6 +294,20 @@ void init()
             [](double data) -> StatusCode
             {
                 left_pid.m_kV = data;
+                right_pid.m_kV = data;
+
+                return StatusCode::OK;
+            }
+        )
+    );
+
+    RegisterManager::add_command(
+        Command<double>(
+            111,
+            [](double data) -> StatusCode
+            {
+                left_pid.m_integral_max_output = data;
+                right_pid.m_integral_max_output = data;
 
                 return StatusCode::OK;
             }
@@ -296,6 +321,17 @@ void init()
             {
                 left_encoder.update();
                 right_encoder.update();
+
+                if(System::is_OK())
+                {
+                    double now = System::get_seconds(true);
+
+                    double left_command = left_pid.calculate(now, left_encoder.get_velocity());
+                    left_driver.set_percent(left_command);
+
+                    double right_command = right_pid.calculate(now, right_encoder.get_velocity());
+                    right_driver.set_percent(right_command);
+                }
 
                 return StatusedValue<bool>(false, StatusCode::OK);
             }
@@ -321,13 +357,13 @@ void update()
         return;
     }
 
-    double now = System::get_seconds(true);
+    // double now = System::get_seconds(true);
 
-    double left_command = left_pid.calculate(now, left_encoder.get_velocity());
-    left_driver.set_percent(left_command);
+    // double left_command = left_pid.calculate(now, left_encoder.get_velocity());
+    // left_driver.set_percent(left_command);
 
-    double right_command = right_pid.calculate(now, right_encoder.get_velocity());
-    right_driver.set_percent(right_command);
+    // double right_command = right_pid.calculate(now, right_encoder.get_velocity());
+    // right_driver.set_percent(right_command);
 
     led.set_low();
 

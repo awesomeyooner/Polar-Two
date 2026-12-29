@@ -24,11 +24,14 @@ using namespace std;
 float left_target = 0;
 float right_target = 0;
 
+bool disabled = false;
+
 float kP = 0;
 float kI = 0;
 float kD = 0;
 float kF = 0;
 float kV = 0;
+float integral_bound = 0;
 
 
 int main(int argc, char* argv[])
@@ -93,6 +96,12 @@ int main(int argc, char* argv[])
 
         function<void()> add_inputs = [&serial]()
         {
+            if(ImGui::Checkbox("Disable", &disabled))
+            {
+                if(serial.write_data<int>(98, (int)disabled, true) != StatusCode::OK)
+                    System::shutdown();
+            }
+
             ImGui::SliderFloat("Left Velocity Target", &left_target, -40, 40, "%.3f Rads/sec");
             ImGui::SliderFloat("Right Velocity Target", &right_target, -40, 40, "%.3f Rads/sec");
 
@@ -110,12 +119,15 @@ int main(int argc, char* argv[])
 
             if(ImGui::InputFloat("kV", &kV, 0.01, 0.01, "%.9f units"))
                 serial.write_data<double>(110, kV);
+
+            if(ImGui::InputFloat("Integral Bound", &integral_bound, 0.1, 0.05, "%.9f V"))
+                serial.write_data<double>(111, integral_bound);
         };
 
         if(ImPlotter::update(add_inputs) == StatusCode::FAILED)
             System::shutdown();
 
-        this_thread::sleep_for(chrono::milliseconds(5));
+        this_thread::sleep_for(chrono::milliseconds(20));
     }
 
     Logger::info("Disabling device...");

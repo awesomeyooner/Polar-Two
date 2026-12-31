@@ -8,6 +8,8 @@ Differential Drive based robot with ROS 2 support. This is similar what the Turt
 
 ![featured](docs/pics/polar-two/featured.png)
 
+![cinematic-intro](docs/pics/polar-two/cinematic-intro.gif)
+
 ## Software
 
 The onboard computer runs `Ubuntu 24.04` with `Docker` to run ROS 2 Jazzy. 
@@ -18,20 +20,22 @@ I've implemented my own `ros2_control` hardware interface to expose the STM32 co
 
 ### Features
 
-- Onboard (MCU) PID for velocity control of motors
-- Custom Serial communication bridge between MCU and PC
-- Odometry (from `diff_drive_controller`)
-- LiDAR and `slam_toolbox` integration
-- RGB Camera stream with OAK-D
+**Notable Features**
+- Encoder-based Odometry ([diff_drive_controller](https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html))
+- LiDAR and [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) integration
+- [Nav2](https://docs.nav2.org/)
 - Gazebo Harmonic Simulation
 
-**Planned Goals**
+**Other Features**
+- Onboard (MCU) PID for velocity control of motors
+- Custom Serial communication bridge between MCU and PC
+- RGB Camera stream with OAK-D
 
-- Nav2 (real)
+**Planned Goals**
 - RTAB Map
 - `.service` files to launch at startup
 - Apriltag detection
-- Dock
+- Docking Station
 
 
 ## Hardware
@@ -143,6 +147,19 @@ I chose to use the Kobalt battery since it has a build in BMS and Lowes also had
         </td>
         <td align="center">
             <img src="docs/pics/polar-two/Front-CAD.png" width="540" alt="Front-CAD">
+        </td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <td align="center">
+            <img src="docs/pics/polar-two/driving-autonomously.gif" alt="driving-autonomously">
+        </td>
+    </tr>
+    <tr>
+        <td align="center">
+            <img src="docs/pics/polar-two/nav2.gif" alt="nav2">
         </td>
     </tr>
 </table>
